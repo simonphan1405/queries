@@ -19,7 +19,7 @@ function runTypeCheck(configPath) {
         getCanonicalFileName: (x) => x,
         getCurrentDirectory: ts.sys.getCurrentDirectory,
         getNewLine: () => ts.sys.newLine,
-      })
+      }),
     );
     return;
   }
@@ -36,7 +36,7 @@ function runTypeCheck(configPath) {
   const parsed = ts.parseJsonConfigFileContent(
     configFile.config,
     parseConfigHost,
-    path.dirname(configPath)
+    path.dirname(configPath),
   );
 
   // Override to ensure no emit
@@ -61,7 +61,7 @@ function runTypeCheck(configPath) {
 
     const formattedDiagnostics = ts.formatDiagnostics(
       allDiagnostics,
-      formatHost
+      formatHost,
     );
     return formattedDiagnostics; // Type check failed
   }
